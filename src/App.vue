@@ -1,19 +1,20 @@
 <template>
-  <CochesComponent/>
+  <MenuComponents/>
+  <router-view/>
 </template>
 
 <script>
-import CochesComponent from './components/CochesComponent.vue';
+import MenuComponents from './components/MenuComponents.vue';
 
 export default {
   name: 'App',
   components: {
-    CochesComponent
+    MenuComponents
   }
 }
 </script>
 
-<style>
+<style scoped>
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
