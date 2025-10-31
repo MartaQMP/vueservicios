@@ -1,7 +1,7 @@
 <template>
     <div id="div1">
         <h1>Coches</h1>
-        <hr/>
+        <hr />
         <div v-for="coche in coches" :key="coche" id="div2">
             <h2>{{ coche.marca }} {{ coche.modelo }}</h2>
             <p>Conductor: {{ coche.conductor }}</p>
@@ -11,8 +11,9 @@
 </template>
 
 <script>
-import Global from "@/Global";
-import axios from "axios";
+import ServicesCoches from "@/services/ServicesCoches";
+
+const service = new ServicesCoches();
 //SI NCESITAMOS VARIABLES PARA TODO EL COMPONENT Y SUS METODOS
 //SE DECLARA AQUI (mounted, methods, create)
 
@@ -24,10 +25,8 @@ export default {
         };
     },
     mounted() {
-        let request = "webresources/coches";
-        //LAS VARIABLES DECALARADAS FUERA DEL EXPORT NO UTILIZAN this
-        axios.get(Global.urlCoches + request).then(response => {
-            this.coches = response.data;
+        service.getCoches().then(result => {
+            this.coches = result;
         });
     },
 };

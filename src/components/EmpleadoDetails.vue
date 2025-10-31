@@ -11,29 +11,32 @@
         </form>
         <hr />
         <table class="table" v-if="empleado">
-            <tr>
-                <th>Apellido</th>
-                <td>{{ empleado.apellido }}</td>
-            </tr>
-            <tr>
-                <th>Oficio</th>
-                <td>{{ empleado.oficio }}</td>
-            </tr>
-            <tr>
-                <th>Salario</th>
-                <td>{{ empleado.salario }}</td>
-            </tr>
-            <tr>
-                <th>Departamento</th>
-                <td>{{ empleado.departamento }}</td>
-            </tr>
+            <tbody>
+                <tr>
+                    <th>Apellido</th>
+                    <td>{{ empleado.apellido }}</td>
+                </tr>
+                <tr>
+                    <th>Oficio</th>
+                    <td>{{ empleado.oficio }}</td>
+                </tr>
+                <tr>
+                    <th>Salario</th>
+                    <td>{{ empleado.salario }}</td>
+                </tr>
+                <tr>
+                    <th>Departamento</th>
+                    <td>{{ empleado.departamento }}</td>
+                </tr>
+            </tbody>
         </table>
     </div>
 </template>
 
 <script>
-import Global from "@/Global";
-import axios from "axios";
+import ServiceEmpleado from "@/services/ServiceEmpleados";
+
+const service = new ServiceEmpleado();
 
 export default {
     name: "EmpleadosDetails",
@@ -46,16 +49,14 @@ export default {
     },
     methods: {
         buscarEmpleado() {
-            let request = "api/empleados/" + this.id;
-            axios.get(Global.urlEmpleados + request).then(response => {
-                this.empleado = response.data;
+            service.buscarEmpleado(this.id).then(result => {
+                this.empleado = result;
             });
         },
     },
     mounted() {
-        let request = "api/empleados";
-        axios.get(Global.urlEmpleados + request).then(response => {
-            this.empleados = response.data;
+        service.getEmpleados().then(result => {
+            this.empleados = result;
         });
     },
 };
@@ -80,5 +81,4 @@ table {
     border: 2px solid black;
     border-collapse: collapse;
 }
-
 </style>
